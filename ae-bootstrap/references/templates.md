@@ -83,6 +83,8 @@ Standard/Strict：引用 <feature>-ac.md；Lean：在此列 AC-ID + 前置/操�
 - 审批状态只以 ledger 的 Gate A 事件为准，此处仅链接对应记录，不另存审批副本。
 ```
 
+**深度要求（最低）**：背景(为什么+成功标准) / 用户故事(角色·能力·价值) / 优先级MVP / 非目标反目标 / 约束 / AC 可测（详见 `ae-doc-depth`）。
+
 ## `docs/_templates/ac.md`
 
 ```markdown
@@ -106,6 +108,8 @@ Standard/Strict：引用 <feature>-ac.md；Lean：在此列 AC-ID + 前置/操�
 
 > Gate A 审批状态、确认人和时间只在 ledger 记录，本表不复制。
 ```
+
+**深度要求（最低）**：每条 Given/When/Then 可测 / 覆盖正常·边界·异常（详见 `ae-doc-depth`）。
 
 ## `docs/_templates/spec.md`
 
@@ -143,6 +147,8 @@ Standard/Strict：引用 <feature>-ac.md；Lean：在此列 AC-ID + 前置/操�
 ## 非目标
 ```
 
+**深度要求（最低）**：概述术语 / 功能(输入→规则→输出) / 接口签名+异常 / 边界异常 / 非目标（详见 `ae-doc-depth`）。
+
 ## `docs/_templates/overview-design.md`
 
 ```markdown
@@ -172,6 +178,8 @@ Standard/Strict：引用 <feature>-ac.md；Lean：在此列 AC-ID + 前置/操�
 见实现计划的 AC ↔ 任务映射表。
 ```
 
+**深度要求（最低）**：现状(真实路径) / C4 架构图 / ADR(背景·理由·后果·否决) / 数据流 / 风险 / 验收映射（详见 `ae-doc-depth`）。
+
 ## `docs/_templates/detail-design.md`
 
 ```markdown
@@ -195,6 +203,8 @@ Standard/Strict：引用 <feature>-ac.md；Lean：在此列 AC-ID + 前置/操�
 ## 兼容性与安全
 ## 指向实现计划的链接
 ```
+
+**深度要求（最低）**：文件结构 / 接口(签名·异常) / 数据模型 / 算法(伪码)（详见 `ae-doc-depth`）。
 
 ## `docs/_templates/implementation-plan.md`
 
@@ -229,6 +239,8 @@ Standard/Strict：引用 <feature>-ac.md；Lean：在此列 AC-ID + 前置/操�
 - 提交 SHA / 下一动作：
 ```
 
+**深度要求（最低）**：任务表(目标·文件·Consumes·Produces·判据·依赖) / TDD 步骤 / 完成口径（详见 `ae-doc-depth`）。
+
 ## `docs/_templates/test-plan.md`
 
 ```markdown
@@ -249,6 +261,8 @@ Standard/Strict：引用 <feature>-ac.md；Lean：在此列 AC-ID + 前置/操�
 ## 进度、风险与对策
 ## 缺陷台账与回归范围
 ```
+
+**深度要求（最低）**：范围 / 类型齐全 / 环境工具 / 准入准出(可测) / 风险（详见 `ae-doc-depth`）。
 
 ## `docs/_templates/test-design.md`
 
@@ -274,6 +288,8 @@ Standard/Strict：引用 <feature>-ac.md；Lean：在此列 AC-ID + 前置/操�
 - 测试文件 / 执行命令：
 - 关联 AC：
 ```
+
+**深度要求（最低）**：用例矩阵 / 每用例(前置·输入·步骤·期望) / 分支覆盖 / 数据 / 性能方法（详见 `ae-doc-depth`）。
 
 ## `docs/_templates/test-report.md`
 
@@ -303,6 +319,8 @@ Standard/Strict：引用 <feature>-ac.md；Lean：在此列 AC-ID + 前置/操�
 <链接 defects.md>
 ```
 
+**深度要求（最低）**：各类型结果 / 性能实测指标 / 缺陷台账 / 结论遗留（详见 `ae-doc-depth`）。
+
 ## `docs/_templates/review-notes.md`
 
 ```markdown
@@ -328,6 +346,8 @@ Standard/Strict：引用 <feature>-ac.md；Lean：在此列 AC-ID + 前置/操�
 ## 全量回归与最终结论
 ```
 
+**深度要求（最低）**：对照物 / 分级问题(证据) / 结论(🔴 清零)（详见 `ae-doc-depth`）。
+
 ## `docs/_templates/execution.md`
 
 ```markdown
@@ -350,6 +370,8 @@ Standard/Strict：引用 <feature>-ac.md；Lean：在此列 AC-ID + 前置/操�
 |---|---|---|
 ```
 
+**深度要求（最低）**：每个 AC/Task 证据键 + 退出码 + 输出（详见 `ae-doc-depth`）。
+
 ## `docs/_templates/defects.md`
 
 ```markdown
@@ -369,6 +391,8 @@ Standard/Strict：引用 <feature>-ac.md；Lean：在此列 AC-ID + 前置/操�
 
 状态：open / fixed / verified / reopened / blocked；延期须记录批准人与理由。
 ```
+
+**深度要求（最低）**：每缺陷(ID·owner·关联·症状根因·修复SHA·状态·复验)（详见 `ae-doc-depth`）。
 
 ## `docs/_templates/progress.md`
 
@@ -391,6 +415,8 @@ Task: <feature>/<phase-id>/<task-id> | Status: <pending|in_progress|done|blocked
 Ruling: <feature>/<phase-id> | <决定> | <原因> | <代价> | Time: <ISO8601>
 Gate: <A|B|C> | <feature>/<phase-id> | Result: <approved|rejected> | Time: <ISO8601> | By: <确认人> | SHA: <交付基线 commit>
 ```
+
+**深度要求（最低）**：Phase/Task/Ruling/Gate 记录(每条 Time+SHA)（详见 `ae-doc-depth`）。
 
 ## `docs/_templates/debug.md`
 
@@ -417,6 +443,8 @@ Gate: <A|B|C> | <feature>/<phase-id> | Result: <approved|rejected> | Time: <ISO8
 ## 红灯→绿灯与全量回归证据
 ## 缺陷状态与独立复验
 ```
+
+**深度要求（最低）**：首屏结论 / 症状环境 / 最小复现 / 假设实验 / 红绿回归证据（详见 `ae-doc-depth`）。
 
 ## `docs/_templates/security.md`
 
@@ -447,6 +475,8 @@ Gate: <A|B|C> | <feature>/<phase-id> | Result: <approved|rejected> | Time: <ISO8
 ## 供应链、许可证、隐私与外部服务审批
 ```
 
+**深度要求（最低）**：结论 / 资产角色 / 威胁控制 / 发现 / 供应链（详见 `ae-doc-depth`）。
+
 ## `docs/_templates/release.md`
 
 ```markdown
@@ -476,6 +506,8 @@ Gate: <A|B|C> | <feature>/<phase-id> | Result: <approved|rejected> | Time: <ISO8
 ## 失败/回滚/人工介入记录
 ```
 
+**深度要求（最低）**：结论 / 多Phase核验 / PR版本制品 / 灰度smoke / 回滚 / 远程核验（详见 `ae-doc-depth`）。
+
 ## `docs/_templates/codebase-map.md`
 
 ```markdown
@@ -502,3 +534,5 @@ Gate: <A|B|C> | <feature>/<phase-id> | Result: <approved|rejected> | Time: <ISO8
 |---|---|---|---|
 ## 影响面与未知项
 ```
+
+**深度要求（最低）**：摘要问题 / 模块入口 / 调用链数据流 / 依赖 / 测试命令 / 证据(path:line)（详见 `ae-doc-depth`）。
