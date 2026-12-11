@@ -26,7 +26,7 @@ description: 当用户提出一个需求、功能、改动或想法时使用；�
    - 优先级 + MVP 范围 + 流程档位（附推荐档位与理由）
 4. **落盘草稿**：按模板 `docs/_templates/requirements.md` 写到 `docs/01-requirements/<feature>-requirements.md`；Standard/Strict 档把验收标准单独写到 `docs/01-requirements/<feature>-ac.md`，Lean 档内嵌在 requirements 的 `## 验收标准` 章节。
 5. **集中一次 Gate A 确认**：把"必须人拍板"的问题 + 假设清单 + 优先级/MVP/档位 + 草稿路径汇总成**一条消息**发给用户，一次问完。**不要逐条等确认**，避免反复打断。
-6. **建进度账本**：在 `docs/04-implementation/<feature>-progress.md` 写入第一行 `Phase: <feature>/phase-1 | Stage: 0 | Mode: <档位> | Status: in_progress | Time: <ISO8601> | SHA: <当前 HEAD>`（Gate A 通过后把 Status 改为 done 并记录 `Gate: A | <feature>/phase-1 | Result: approved | Time: <ISO8601> | By: <确认人> | SHA: <当前 HEAD>`）。ledger 格式遵循 ae-workflow 统一约定，是后续所有阶段的恢复依据。
+6. **建进度账本**：在 `docs/04-implementation/<feature>-progress.md` 写入第一行 `Phase: <feature>/<phase-id> | Stage: 0 | Mode: <档位> | Status: in_progress | Time: <ISO8601> | SHA: <当前 HEAD>`（Gate A 通过后把 Status 改为 done 并记录 `Gate: A | <feature>/<phase-id> | Result: approved | Time: <ISO8601> | By: <确认人> | SHA: <当前 HEAD>`）。phase-id 按当前交付切片确定，不固定为 phase-1。ledger 格式遵循 ae-workflow 统一约定，是后续所有阶段的恢复依据。
 
 ## AC 写法规范
 

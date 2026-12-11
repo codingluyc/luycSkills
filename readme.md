@@ -1,48 +1,88 @@
 # luycSkills
 
-一套面向 **Agentic Engineering** 的自动化开发 skill 库，覆盖从需求澄清到文档交付的完整软件开发生命周期。设计目标：**提高开发效率、减少人工介入、产出物文档符合人类阅读习惯**。
+一套面向 **Agentic Engineering** 的自动化开发 skill 库，覆盖从项目接入、需求澄清、规格与实现，到测试评审、文档、发布与回滚的完整工程生命周期。
+
+设计目标：**提高开发效率、减少人工介入、让产出物符合人类阅读习惯，并且每个完成声明都有证据。**
 
 ## 设计理念
 
-- **流水线驱动**：7 个节点串联，每个节点的输出是下一个节点的输入，中间产物全部落盘。
-- **三处硬门**：Gate A（需求确认）、Gate B（不可逆操作审批）、Gate C（最终交付确认），其余全自动。
-- **证据先行**：所有自审/评审都要求给出证据（文件行号 / 命令输出 / 测试向量），不许空勾。
-- **档位自适应**：Lean / Standard / Strict 三档，按任务规模与风险自动裁剪产出物。
-- **技术栈无关**：skill 不绑定具体语言/框架/命令，项目级规则统一入 `docs/constitution.md`。
+- **流水线驱动**：7 个主节点串联，每个节点的输出是下一个节点的输入，中间产物全部落盘。
+- **三处硬门**：Gate A（需求确认）、Gate B（不可逆操作审批）、Gate C（最终交付确认），其余自动推进。
+- **证据先行**：自审、评审和完成声明都要有命令、输出、测试向量或代码位置，不许空勾。
+- **档位自适应**：Lean / Standard / Strict 按任务规模与风险裁剪产出物，小任务不被重流程拖慢。
+- **技术栈无关**：不绑定语言、框架或构建命令；项目规则统一入 `docs/constitution.md`。
+- **按需支撑**：调试、验证、安全、重构和发布是能力组件，不额外增加主流程节点或人工门。
 
 ## Skill 清单
 
-| Skill | 场景 | 作用 |
+### 总入口与项目接入
+
+| Skill | 使用场景 | 作用 |
 |---|---|---|
-| `ae-workflow` | 启动新功能/任务，或需要了解整个开发流水线、判断"现在到哪一步、下一步是什么" | **总入口**。定义七节点流水线的输入/输出/门控/回退，三处硬门位置，进度判断方法，目录约定，档位裁剪规则，变更流程 |
-| `ae-requirements` | 用户提出一个需求、功能、改动或想法 | 把模糊需求收敛成带可测试验收标准（AC）的需求说明，集中一次 Gate A 确认（需求+AC+优先级+MVP+档位） |
-| `ae-specify` | 需求已澄清（有 requirements.md + ac.md） | 把需求转成正式规格 `spec.md`，作为实现/测试/评审的唯一事实源基线；定义外部行为契约边界 |
-| `ae-plan` | spec.md 就绪，需要技术方案与任务拆分 | 产出概设（决策者视角）+ 详设（开发者视角）+ 实现计划（执行 agent 视角），AC↔任务双向映射 |
-| `ae-implement` | 实现计划就绪，开始写代码 | 按实现计划逐个任务 TDD（红灯→绿灯→重构→验证→提交），小步快跑，每步留证 |
-| `ae-test` | 需要设计测试、补充覆盖、做回归或性能验证 | 按档位产出测试计划/设计/报告 + 执行证据 + 缺陷台账；AC↔用例矩阵追溯 |
-| `ae-review` | 有代码改动、分支或功能实现完成，需要对照 spec 评审 | 派 fresh 独立评审者逐条核对，分级记录（🔴/🟡/🟢），🔴 清零须经独立复验 |
-| `ae-document` | 功能完成，需要补齐或更新文档 | 生成/更新 README / API 文档 / CHANGELOG / ADR；README 命令须经 fresh 代理在干净环境执行验证 |
-| `ae-code-style` | 写代码、实现任务、或需要统一代码规范与注释 | 命名/格式/结构/注释规范；通用核心 + 项目配置；自动化闭环（发现→修复→校验→上报） |
-| `ae-diagram` | 需要画图（流程图/时序图/UML/ER图/甘特图等） | 用文本 DSL（Mermaid 为主、PlantUML 补完整 UML）生成可移植的图，命名与代码一致 |
+| `ae-workflow` | 启动新功能/任务；需要知道“现在到哪一步、下一步是什么” | **总入口**。定义七节点流水线、三处硬门、ledger、目录/命名、档位裁剪、回退与变更流程 |
+| `ae-bootstrap` | 首次把流水线接入新项目或既有仓库 | 探测真实技术栈与命令，幂等生成 constitution、七阶段目录和模板；保留已有项目约定 |
+| `ae-explore` | 读懂仓库、梳理架构/调用链/数据流、评估改动影响面 | 只读建立带 `path:line` 证据的代码地图，区分事实/推断/未知，为计划、调试和重构提供可信现状 |
+
+### 七节点主流水线
+
+| 节点 | Skill | 使用场景 | 作用 |
+|---|---|---|---|
+| 0 | `ae-requirements` | 用户提出需求、功能、改动或想法 | 收敛模糊需求；建立 US↔AC 追溯；集中一次 Gate A 确认需求、AC、优先级、MVP 与档位 |
+| 1 | `ae-specify` | 需求已澄清，需要正式行为契约 | 生成 spec.md；与 AC 构成事实源基线；明确外部契约边界及 FR↔AC↔测试向量 |
+| 2 | `ae-plan` | spec 就绪，需要技术方案与任务拆分 | 产出概设、详设、实现计划；AC↔任务双向映射，任务带 TDD 与验证证据要求 |
+| 3 | `ae-implement` | 实现计划就绪，开始编码 | 逐任务执行红灯→绿灯→重构→验证→提交；ledger 可恢复，关键任务独立评审 |
+| 4 | `ae-test` | 需要测试设计、集成/回归/性能/安全验证 | 按档位产出计划/设计/报告、执行证据与缺陷台账；建立 AC↔用例追溯 |
+| 5 | `ae-review` | 有代码 diff，需要对照 spec 独立把关 | fresh 评审者检查正确性、安全、性能和价值闭环；🔴 清零须经独立复验 |
+| 6 | `ae-document` | 功能完成，需要补齐或更新文档 | 生成/更新 README、API、CHANGELOG、ADR；README 命令须在干净环境实跑验证 |
+
+### 工程支撑与交付
+
+| Skill | 使用场景 | 作用 |
+|---|---|---|
+| `ae-debug` | 测试失败、异常、回归、flaky 或性能退化，根因尚不明确 | 稳定复现、单变量实验、证据化根因定位；先失败回归测试，再做最小修复 |
+| `ae-verify` | 声明任务完成、提交、评审通过、交付或发布之前 | 本轮重跑必要命令，核对退出码/测试数/diff/AC；只给有新鲜证据的 PASS |
+| `ae-refactor` | 清理存量代码、调整内部结构、升级框架或依赖 | 建立绿色行为基线，小步变换并全量回归；依赖升级检查 breaking changes、漏洞、许可证与回退 |
+| `ae-security` | 涉及认证授权、敏感数据、外部输入、加密、生产暴露或第三方依赖 | 威胁建模、隐私与供应链检查；按攻击面验证，高危阻断，报告纳入整体评审 |
+| `ae-release` | 需要 PR、合并、打版本、构建制品、发布上线或回滚 | 绑定交付 SHA，自动准备 PR/发布材料；Gate B 后执行不可逆动作，发布后 smoke 与远程核验 |
+| `ae-code-style` | 编写代码或统一命名、格式、结构和注释 | 通用规范 + 项目配置；formatter/linter 自动发现、修复、校验和失败上报 |
+| `ae-diagram` | 需要流程图、时序图、UML、ER 图、甘特图或架构图 | 使用 Mermaid/PlantUML 等文本 DSL；图元素与真实代码一致，可移植、可评审 |
+| `ae-doc-style` | 撰写或修改任何文档（需求/规格/设计/测试/评审/README/ADR） | 可读性规范：段落 / 句长 / 标点 / 表格 / 序号 / 术语一致；避免长文档难读与 AI 味 |
 
 ## 流水线概览
 
-```
+```text
+首次接入：ae-bootstrap        现状调研：ae-explore
+                         │
+                         ▼
 [0 需求澄清] → [1 规格化] → [2 设计/计划] → [3 实现] → [4 测试] → [5 评审] → [6 文档]
   ae-requirements  ae-specify     ae-plan      ae-implement  ae-test   ae-review  ae-document
 
-  Gate A（人工确认需求）          ↑ 不可逆操作前随时 Gate B（人工审批）
-                                                            Gate C（文档完成后、最终交付前）
+  Gate A（需求确认）          Gate B（不可逆操作，随时）       Gate C（最终交付）
+                                                               │
+                                                               ▼
+                                                ae-release：PR / 版本 / 发布 / 回滚
+
+按需支撑：ae-debug（根因定位） · ae-verify（证据门） · ae-refactor（行为保持）
+          ae-security（安全与隐私） · ae-code-style（代码规范） · ae-diagram（图）
 ```
 
 ## 使用方式
 
-将 skill 目录放入项目的 `.agents/skills/` 或 `.claude/skills/` 目录，agent 会根据 `description` 中的触发词自动加载对应 skill。
+将 skill 目录放入项目的 `.agents/skills/` 或 `.claude/skills/`。Agent 会根据各 `SKILL.md` 的 `description` 和触发词自动加载。
 
-## 参考
+推荐顺序：
 
-- [Anthropic Agent Skills 规范](https://www.anthropic.com/news/skills)
-- [obra/superpowers](https://github.com/obra/superpowers)——TDD + subagent + 7 阶段工作流
-- [GitHub spec-kit](https://github.com/github/spec-kit)——spec-driven development
-- [Keep a Changelog](https://keepachangelog.com/zh-CN/)
-- [ADR (Michael Nygard)](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
+1. 新项目或既有仓库先运行 `ae-bootstrap`。
+2. 新需求从 `ae-workflow` 进入七节点流水线。
+3. 代码现状不清时调用 `ae-explore`；故障定位调用 `ae-debug`。
+4. 任何关键完成声明前调用 `ae-verify`；高风险功能调用 `ae-security`。
+5. 正式交付使用 `ae-release`，合并、共享分支推送、发布和生产部署仍须显式批准。
+
+## 参考项目与规范
+
+- [obra/superpowers](https://github.com/obra/superpowers)——TDD、系统化调试、完成前验证、分支收尾与子代理实践
+- [GitHub spec-kit](https://github.com/github/spec-kit)——constitution、specify、plan、tasks 与 implement
+- [Anthropic Agent Skills](https://github.com/anthropics/skills)——SKILL.md、渐进式披露与可复用资源
+- [wshobson/agents](https://github.com/wshobson/agents)——调试、依赖升级、Git/PR、安全与交付工程实践
+- [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)——项目调研与文档化方法
+- [Keep a Changelog](https://keepachangelog.com/zh-CN/) 与 [ADR](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)

@@ -5,7 +5,7 @@ description: 当有代码改动、分支或功能实现完成、需要对照 spe
 
 # 评审（ae-review）
 
-> 流程位置：`ae-workflow` 评审阶段。输入=`ac.md`（Lean 档 AC 内嵌 spec 的 `## 验收标准` 章节）+ `spec.md` + 概设/详设（Lean 档无）+ 实现计划 + 测试产物（`execution.md` / `test-report.md` / `defects.md`，按档位）+ diff；输出=`review-notes.md`。实现问题回实现阶段，spec 问题回规格化阶段，AC/范围变更回 Gate A。
+> 流程位置：`ae-workflow` 评审阶段。标准输入=`ac.md`（Lean 档 AC 内嵌 spec 的 `## 验收标准` 章节）+ `spec.md` + 概设/详设（Lean 档无）+ 实现计划 + 测试产物（`execution.md` / `test-report.md` / `defects.md`，按档位）+ `ae-verify` 结论 + diff；高风险时另加 `<feature>[-<phase-id>]-security.md`。独立调试/重构送审可只带：相关 AC/spec、调试或重构记录、基线与回归证据、diff、verify 结论，**不要求补齐完整设计文档**。输出=`review-notes.md`。实现问题回实现阶段，未知根因回 `ae-debug`，spec 问题回规格化阶段，AC/范围变更回 Gate A。
 
 对改动做**独立**评审。原则（吸收自 superpowers `requesting-code-review` / `receiving-code-review` / `verification-before-completion`）：
 
@@ -17,13 +17,13 @@ description: 当有代码改动、分支或功能实现完成、需要对照 spe
 
 | 级别 | 判据 | 处置 |
 |---|---|---|
-| 🔴 Critical | 与 AC 不符 / 安全隐患 / 明显 bug / 数据丢失风险 / 性能严重退化 | 必须修才能合并；**安全发现默认 🔴** |
+| 🔴 Critical | 与 AC 不符 / 明显 bug / 数据丢失风险 / 性能严重退化 / 经上下文定级的高危安全风险 | 必须修才能合并；安全级别由 `ae-security` 按可利用性/暴露/资产/控制判定，未定级先临时阻断 |
 | 🟡 Important | 推进前应修，权衡后可接受（如可维护性、轻微性能、测试覆盖不足） | 修 / 不修需记录取舍 + 决策人 |
 | 🟢 Minor | 可选，记下即可（如命名、注释、风格） | 记录即可 |
 
 ## 步骤
 
-1. **派 fresh 评审者**：用 `subagent` 派一个独立评审者，给它 DESCRIPTION（做了什么）、PLAN_OR_REQUIREMENTS（ac/spec/概设 路径）、BASE_SHA / HEAD_SHA（或 diff）、**测试产物**（`execution.md` / `test-report.md` / `defects.md`，按档位）。不让它拿你的会话历史。
+1. **派 fresh 评审者**：用 `subagent` 派一个独立评审者，给它 DESCRIPTION（做了什么）、PLAN_OR_REQUIREMENTS（ac/spec/概设路径，或独立调试/重构的最小证据包）、BASE_SHA / HEAD_SHA（或 diff）、**测试与 verify 产物**（`execution.md` / `test-report.md` / `defects.md`），高风险时附 security 报告。不让它拿你的会话历史。
 2. **评审者逐条核对**：
    - **规格一致性**：满足 AC 吗？有没有偷做 / 漏做？
    - **正确性**：边界、异常、并发、幂等、空值
@@ -44,20 +44,21 @@ description: 当有代码改动、分支或功能实现完成、需要对照 spe
 5. **状态流转与复验**：
    - 每条意见状态：`open → fixed → verified` 或 `open → rejected`（附理由 + **经独立评审者确认**，防止作者误驳）。
    - **🔴 清零判定**：🔴 不得处于 `open` 或 `fixed` 状态；`verified` 或**经独立评审者确认的 `rejected`** 均视为清零。作者不能自判清零，也不能自判驳回。
-   - 修订后重跑 `ae-test` 全量回归；测试绿 ≠ 通过，必须独立复验。
-   - spec、代码一致后才判「通过」。
+   - 修订后按影响面跑 `ae-test` 回归并交 `ae-verify` 核验当前证据键；测试绿 ≠ 通过，必须独立复验。
+   - spec、代码一致，高风险 security 发现已闭环，且 `ae-verify` 为 PASS 后才判「通过」。
 
 ## 完成判据
 
 - [ ] 评审者是 fresh 子代理（不是自己）
 - [ ] 🔴 Critical 无 `open` / `fixed` 状态（`verified` 或经独立评审者确认的 `rejected` 均可清零），🟡 有明确的「修 / 不修」取舍记录 + 决策人
-- [ ] 复验通过（测试仍绿），每条意见有证据 + 状态流转记录
+- [ ] 复验通过（测试仍绿），每条意见有证据 + 状态流转记录；`ae-verify` 为 PASS
+- [ ] 高风险时 security 报告已纳入，🔴 无 open/fixed
 - [ ] `review-notes.md` 已写，首屏含范围/SHA/结论/计数
 
 ## 红线
 
 - spec 本身有问题 → 回 `ae-specify` 改规格，不在代码里悄悄偏离。
 - 动 AC/范围 → 先回 Gate A，同步 plan/test/文档，再以新基线复审。
-- 安全发现默认按 🔴 处理。
+- 未定级的安全发现先临时阻断并交 `ae-security`；定级按可利用性/暴露/资产/控制，不把所有安全提示机械升为 🔴。
 - 不许 performative agreement（"你说得对！"）：要么核实、要么技术反驳。
 - 测试绿 ≠ 评审通过；🔴 清零必须经独立评审者核验。
