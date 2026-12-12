@@ -92,6 +92,21 @@
 
 `plugins/@deepseek-ai/` 是推荐 DSH 插件的**本地副本**（forge / session-search / terminal），安装与版本注意见 `plugins/README.md` 和 `ae-dsh-plugins` skill。
 
+## 参考来源（借鉴的 skill）
+
+本库部分 skill 参考 / 内置了以下开源 skill 与规范：
+
+| 本库 skill | 参考来源 | 形式 |
+|---|---|---|
+| `ae-decompile` | EncidXVII/claude-reverse-engineering-skill、incogbyte/android-reverse-engineering-claude-skill、jimliu/decode-codex | **内置**在 `ae-decompile/references/` |
+| `ae-doc-depth` | ISO/IEC/IEEE 29148、arc42、IEEE 1016、ISO/IEC 29119、Diátaxis | 规范引用 |
+| `ae-context-budget` | Anthropic Context Engineering、awesome-context-engineering、Claude Code 上下文窗口文档 | 实践提炼 |
+| `ae-test` | DORA 2025、GitClear 2026（稳定性 / 代码质量指标） | 数据引用 |
+| `ae-workflow` / `ae-review` | obra/superpowers、spec-kit、OpenSpec | 方法论 |
+| `ae-diagram` | mermaid-js/mermaid、plantuml、Kroki | 工具选型 |
+| `ae-code-style` | Google Java Style、Clean Code、Effective Java | 规范引用 |
+| `ae-doc-style` | Google / Microsoft Style Guide、Australian Style Manual、Diátaxis | 规范引用 |
+
 ## 参考项目与规范
 
 - [obra/superpowers](https://github.com/obra/superpowers)——TDD、系统化调试、完成前验证、分支收尾与子代理实践

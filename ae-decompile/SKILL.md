@@ -52,8 +52,12 @@ npx.cmd -y webcrack bundle.js -o webcracked/
 - 项目 166MB Spring Boot jar：Vineflower → 132 个 `.java`，enum 干净；CFR → 132 个，enum 退化为 `class extends Enum`。
 - 前端 75.8KB minified → js-beautify 127KB / 4176 行。
 
-## 参考 skill（GitHub）
+## 内置参考 skill（references/）
 
-- [EncidXVII/claude-reverse-engineering-skill](https://github.com/encidxvii/claude-reverse-engineering-skill)——按目标类型路由，`.jar/.class` 走 managed-bytecode 手册。
-- [incogbyte/android-reverse-engineering-claude-skill](https://github.com/incogbyte/android-reverse-engineering-claude-skill)——jadx / Fernflower / Vineflower 反编译 APK / AAR / JAR。
-- [jimliu/decode-codex](https://github.com/jimliu/decode-codex)——前端反混淆 skill（webcrack + sourcemap 恢复）。
+以下 skill 已收录在本 skill 的 `references/` 下，按需查阅（不再外链）：
+
+| 目录 | 来源 | 内容 |
+|---|---|---|
+| `references/encidxvii-reverse-engineering/` | EncidXVII/claude-reverse-engineering-skill | 按目标类型路由；`references/managed-bytecode.md` 讲 jar/class，`js-electron-wasm.md` 讲前端 |
+| `references/incogbyte-android-reverse-engineering/` | incogbyte/android-reverse-engineering-claude-skill | jadx / Fernflower / Vineflower 反编译 APK/AAR/JAR；`references/fernflower-usage.md` |
+| `references/jimliu-deobfuscate-javascript/` | jimliu/decode-codex | 前端反混淆工作流：`workflows/webpack-bundle.md`、`full-restoration.md` 等 |
