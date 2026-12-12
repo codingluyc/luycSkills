@@ -87,6 +87,10 @@
 4. 任何关键完成声明前调用 `ae-verify`；高风险功能调用 `ae-security`。
 5. 正式交付使用 `ae-release`，合并、共享分支推送、发布和生产部署仍须显式批准。
 
+## DSH 插件安装包
+
+`plugins/@deepseek-ai/` 是推荐 DSH 插件的**本地副本**（forge / session-search / terminal），安装与版本注意见 `plugins/README.md` 和 `ae-dsh-plugins` skill。
+
 ## 参考项目与规范
 
 - [obra/superpowers](https://github.com/obra/superpowers)——TDD、系统化调试、完成前验证、分支收尾与子代理实践
