@@ -23,7 +23,7 @@ description: 当有代码改动、分支或功能实现完成、需要对照 spe
 
 ## 步骤
 
-1. **派 fresh 评审者**：用 `subagent` 派一个独立评审者，给它 DESCRIPTION（做了什么）、PLAN_OR_REQUIREMENTS（ac/spec/概设路径，或独立调试/重构的最小证据包）、BASE_SHA / HEAD_SHA（或 diff）、**测试与 verify 产物**（`execution.md` / `test-report.md` / `defects.md`），高风险时附 security 报告。不让它拿你的会话历史。
+1. **派 fresh 评审者**：用 `subagent` 派一个独立评审者，给它 DESCRIPTION（做了什么）、PLAN_OR_REQUIREMENTS（ac/spec/概设路径，或独立调试/重构的最小证据包）、BASE_SHA / HEAD_SHA（或 diff）、**测试与 verify 产物**（`test-report.md` / `defects.md` / 每轮 `evidence/` 证据目录），高风险时附 security 报告。不让它拿你的会话历史。
 2. **评审者逐条核对**：
    - **规格一致性**：满足 AC 吗？有没有偷做 / 漏做？
    - **正确性**：边界、异常、并发、幂等、空值
@@ -32,6 +32,7 @@ description: 当有代码改动、分支或功能实现完成、需要对照 spe
    - **性能**：明显热点、N+1、无界循环 / 内存
    - **可维护性**：命名、职责、重复、是否引入未声明依赖
    - **代码质量（重点查）**：重复代码 / 复制粘贴、圈复杂度、死代码、魔法数字、错误掩盖（空 catch / 吞异常）、命名一致性；对齐 GitClear 2026 的 AI 代码质量信号（提交内复制 +41%、代码块重复 +81%、掩盖错误结构 +47%）
+   - **测试证据**：打开 `docs/05-test/round-*/evidence/`，核对报告结论与原始命令输出 / 框架报告是否一致；无证据或对不上 = 结论不成立
    - **测试质量**：覆盖、断言有效性、是否有 flaky 风险
 3. **分级记录**（`docs/06-review/<feature>-review-notes.md`）：
    - 首屏：范围 / BASE_SHA→HEAD_SHA / 结论 / 🔴🟡🟢 计数
