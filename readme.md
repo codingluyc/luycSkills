@@ -12,6 +12,9 @@
 - **档位自适应**：Lean / Standard / Strict 按任务规模与风险裁剪产出物，小任务不被重流程拖慢。
 - **技术栈无关**：不绑定语言、框架或构建命令；项目规则统一入 `docs/constitution.md`。
 - **按需支撑**：调试、验证、安全、重构和发布是能力组件，不额外增加主流程节点或人工门。
+- **上下文工程**：用渐进披露、有界输出、子代理隔离、压缩前落盘控制 token 与上下文，长任务不失控（见 `ae-context-budget`）。
+- **文档质量**：模板 + 文档说明 + 可读性（`ae-doc-style`）+ 深度（`ae-doc-depth`）四层约束，文档可验收。
+- **本地环境可复用**：DB/MQ/JDK 等本机信息归档到私有目录（`ae-local-env`），换项目不重复安装。
 
 ## Skill 清单
 
@@ -67,6 +70,8 @@
 
 按需支撑：ae-debug（根因定位） · ae-verify（证据门） · ae-refactor（行为保持）
           ae-security（安全与隐私） · ae-code-style（代码规范） · ae-diagram（图）
+          ae-doc-style（可读性） · ae-doc-depth（深度） · ae-context-budget（省 token）
+          ae-local-env（本地环境归档）
 ```
 
 ## 使用方式
@@ -89,3 +94,6 @@
 - [wshobson/agents](https://github.com/wshobson/agents)——调试、依赖升级、Git/PR、安全与交付工程实践
 - [BMAD-METHOD](https://github.com/bmad-code-org/BMAD-METHOD)——项目调研与文档化方法
 - [Keep a Changelog](https://keepachangelog.com/zh-CN/) 与 [ADR](https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions)
+- [Anthropic Context Engineering](https://platform.claude.com/cookbook/tool-use-context-engineering-context-engineering-tools)——memory / compaction / tool clearing 三种上下文管理手段
+- [awesome-context-engineering](https://github.com/yzfly/awesome-context-engineering)——上下文工程资源汇总
+- [Diátaxis](https://diataxis.fr/)——README / API 文档的教程 / 参考 / 解释分层
