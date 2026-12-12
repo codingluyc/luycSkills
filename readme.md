@@ -48,6 +48,8 @@
 | `ae-diagram` | 需要流程图、时序图、UML、ER 图、甘特图或架构图 | 使用 Mermaid/PlantUML 等文本 DSL；图元素与真实代码一致，可移植、可评审 |
 | `ae-doc-style` | 撰写或修改任何文档（需求/规格/设计/测试/评审/README/ADR） | 可读性规范：段落 / 句长 / 标点 / 表格 / 序号 / 术语一致；避免长文档难读与 AI 味 |
 | `ae-doc-depth` | 需要确定某份文档细化到什么程度 | 每份文档、每个章节的最低深度要求 + 按 Lean/Standard/Strict 缩放；避免只有标题没有内容或过度堆砌 |
+| `ae-context-budget` | 需要节省 token / 上下文 | 读取、工具输出、子代理、文档、ledger 的省上下文纪律；避免重复读与全量粘贴 |
+| `ae-local-env` | 在本机探测/安装/使用本地环境 | 环境信息归档到 `~/.dsh/env/<project>.md` 与全局 `local-env` skill，不提交 git，避免重复安装 |
 
 ## 流水线概览
 
