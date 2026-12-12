@@ -54,6 +54,7 @@
 | `ae-context-budget` | 需要节省 token / 上下文 | 读取、工具输出、子代理、文档、ledger 的省上下文纪律；避免重复读与全量粘贴 |
 | `ae-local-env` | 在本机探测/安装/使用本地环境 | 环境信息归档到 `~/.dsh/env/<project>.md` 与全局 `local-env` skill，不提交 git，避免重复安装 |
 | `ae-dsh-plugins` | 配置 DSH profile / 需要 PR 面板、会话搜索、长跑终端、worktree、工具安全审查 | DSH 推荐插件清单 + 安装方法 + 版本兼容注意 |
+| `ae-decompile` | 需要反编译 jar / war / class 或还原前端代码 | 实测工具选型（Vineflower 首选 / CFR 备选 / js-beautify / webcrack）+ 工作流 + 证据要求 |
 
 ## 流水线概览
 
