@@ -122,12 +122,14 @@ docs/
 ├─ 02-spec/                             # 规格化
 ├─ 03-plan/                             # 设计与计划
 ├─ 04-implementation/                   # 实现（代码在 src/，此处放 ledger 与过程记录）
-├─ 05-test/                             # 测试（分轮次）
+├─ 05-test/                             # 测试（按目标分轮）
 │   ├─ <feature>-test-plan.md           # 总体计划 + 轮次安排
-│   ├─ round-1-functional/              # 第 1 轮：功能
-│   │   ├─ <feature>-test-design.md
-│   │   └─ <feature>-test-report.md
-│   └─ round-2-performance/             # 第 2 轮：性能
+│   ├─ round-1-<objective>/             # 第 1 轮：<目标>
+│   │   ├─ <feature>-round-plan.md      # 本轮目标/范围/类型清单/准出
+│   │   ├─ <feature>-test-design.md     # 按类型分节设计
+│   │   ├─ <feature>-test-report.md     # 按类型分节结果
+│   │   └─ functional/ performance/ ... # 可选按类型子目录
+│   └─ round-2-<objective>/
 │       └─ ...
 ├─ 06-review/                           # 评审
 └─ 07-documentation/                    # 文档（含 adr/、CHANGELOG.md）
@@ -153,6 +155,7 @@ docs/
 3. **引用文档用相对路径**（如 `../02-spec/<feature>-spec.md`）；引用别处结论必须可追溯。
 4. **事实源不复制粘贴**：引用 AC 用编号、引用规格用路径；复制会漂移。
 5. **可读性按 `ae-doc-style`**：段落 ≤ 6 句、句子短、标点/表格/序号规范、术语一致；长文档尤其要扫读友好。
+6. **同一 feature 同一产物只有一份文档**：新增/修改需求时**在原文档上改**，不另起 `<feature>-spec-v2.md` 之类；版本靠 git 历史，不靠文件名。测试文档例外——按轮次分子目录（见 `ae-test`）。
 
 ## 执行纪律（省上下文 / 减少回炉）
 
