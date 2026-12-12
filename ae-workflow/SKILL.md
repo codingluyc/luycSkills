@@ -105,7 +105,7 @@ Gate: <A|B|C> | <feature>/<phase-id> | Result: <approved|rejected> | Time: <ISO8
 | 规格化 | `docs/02-spec/` | `<feature>-spec.md`（Lean 档把 AC 迁入 spec 的 `## 验收标准` 章节） |
 | 设计与计划 | `docs/03-plan/` | `<feature>-overview-design.md`（概设）、`<feature>-detail-design.md`（详设）、`<feature>-implementation-plan.md`（实现计划） |
 | 实现 | `src/` | 业务代码 + 测试代码（`docs/04-implementation/` 放 ledger 与过程记录） |
-| 测试 | `docs/05-test/` | `<feature>-test-plan.md`、`<feature>-test-design.md`、`<feature>-test-report.md`（Standard 按需 / Strict 必写）、`<feature>-execution.md`（所有档位必留）、`<feature>-defects.md`（有缺陷时） |
+| 测试 | `docs/05-test/` | `<feature>-test-plan.md`（总体计划 + 轮次安排）；`round-<N>-<focus>/` 每轮子目录（`<feature>-test-design.md` + `<feature>-test-report.md`，Standard 按需 / Strict 必写）；`<feature>-execution.md`、`<feature>-defects.md` |
 | 评审 | `docs/06-review/` | `<feature>-review-notes.md` |
 | 文档 | `docs/07-documentation/` | README / API / CHANGELOG / `adr/` |
 
@@ -122,7 +122,13 @@ docs/
 ├─ 02-spec/                             # 规格化
 ├─ 03-plan/                             # 设计与计划
 ├─ 04-implementation/                   # 实现（代码在 src/，此处放 ledger 与过程记录）
-├─ 05-test/                             # 测试
+├─ 05-test/                             # 测试（分轮次）
+│   ├─ <feature>-test-plan.md           # 总体计划 + 轮次安排
+│   ├─ round-1-functional/              # 第 1 轮：功能
+│   │   ├─ <feature>-test-design.md
+│   │   └─ <feature>-test-report.md
+│   └─ round-2-performance/             # 第 2 轮：性能
+│       └─ ...
 ├─ 06-review/                           # 评审
 └─ 07-documentation/                    # 文档（含 adr/、CHANGELOG.md）
 ```
